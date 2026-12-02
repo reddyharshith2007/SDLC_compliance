@@ -1,0 +1,379 @@
+{
+  "bundle_id": "EVB-REQ-98D75B8F437D",
+  "project_name": "Billing Hotfix v3.0.1",
+  "generated_at": "2026-12-01T12:20:29.034962+00:00",
+  "advisory_verdict": "NO_GO",
+  "traceability_coverage_pct": 0.0,
+  "links": [
+    {
+      "req_id": "REQ-201",
+      "in_requirements": true,
+      "in_design": false,
+      "in_code": true,
+      "in_tests": false,
+      "in_release": true,
+      "status": "PARTIAL"
+    },
+    {
+      "req_id": "REQ-202",
+      "in_requirements": true,
+      "in_design": false,
+      "in_code": false,
+      "in_tests": false,
+      "in_release": false,
+      "status": "GAP"
+    }
+  ],
+  "councils": [
+    {
+      "council_id": "requirements",
+      "display_name": "1. Requirement Analysis Council",
+      "sdlc_stage": "Requirements",
+      "operating_mode": "Collaborative",
+      "total_agents": 6,
+      "status": "WARN",
+      "compliance_score": 82.0,
+      "risk_score": 18.0,
+      "execution_mode": "deterministic_local",
+      "hybrid_iterations": 1,
+      "escalation_triggered": false,
+      "executive_note": "1. Requirement Analysis Council (Collaborative) evaluated stage 'Requirements' with 2 finding(s); status=WARN.",
+      "findings": [
+        {
+          "finding_id": "REQ-01",
+          "severity": "MEDIUM",
+          "category": "Ambiguity",
+          "summary": "Ambiguous or deferred phrasing (e.g. TBD/maybe/later) detected in requirements.",
+          "evidence_excerpt": "Ambiguity & Goal Alignment Analyst flagged unquantified wording.",
+          "remediation": "Replace TBD/vague phrasing with concrete numeric thresholds and pass/fail criteria.",
+          "related_req_ids": [
+            "REQ-202"
+          ]
+        },
+        {
+          "finding_id": "REQ-02",
+          "severity": "MEDIUM",
+          "category": "Missing NFR",
+          "summary": "Non-Functional Requirements (latency, availability, scalability, security) are missing.",
+          "evidence_excerpt": "No explicit NFR metrics found.",
+          "remediation": "Define measurable NFR targets (e.g., P99 latency, uptime SLA, encryption standards).",
+          "related_req_ids": []
+        }
+      ],
+      "remediations": [
+        "Replace TBD/vague phrasing with concrete numeric thresholds and pass/fail criteria.",
+        "Define measurable NFR targets (e.g., P99 latency, uptime SLA, encryption standards)."
+      ],
+      "blackboard_version": 1
+    },
+    {
+      "council_id": "design",
+      "display_name": "2. Design Analysis Council",
+      "sdlc_stage": "Design",
+      "operating_mode": "Hybrid (Collab + Comp)",
+      "total_agents": 8,
+      "status": "WARN",
+      "compliance_score": 64.0,
+      "risk_score": 36.0,
+      "execution_mode": "deterministic_local",
+      "hybrid_iterations": 2,
+      "escalation_triggered": false,
+      "executive_note": "2. Design Analysis Council (Hybrid (Collab + Comp)) evaluated stage 'Design' with 3 finding(s); status=WARN.",
+      "findings": [
+        {
+          "finding_id": "DES-01",
+          "severity": "HIGH",
+          "category": "STRIDE Threat Model",
+          "summary": "No STRIDE or threat modeling evidence found in design notes.",
+          "evidence_excerpt": "STRIDE Threat Modeler (Red) flagged missing threat coverage.",
+          "remediation": "Document Spoofing, Tampering, Repudiation, Info Disclosure, DoS, and EoP mitigations.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "DES-02",
+          "severity": "MEDIUM",
+          "category": "Architectural Drift",
+          "summary": "Design notes omit approved REQ-IDs: REQ-201, REQ-202.",
+          "evidence_excerpt": "Design Checklist & Drift Auditor detected incomplete REQ mapping.",
+          "remediation": "Update architecture specification to cover REQ-201, REQ-202.",
+          "related_req_ids": [
+            "REQ-201",
+            "REQ-202"
+          ]
+        },
+        {
+          "finding_id": "DES-03",
+          "severity": "MEDIUM",
+          "category": "Modularity / Deferral",
+          "summary": "Design notes indicate deferred architecture or unreviewed monolith coupling.",
+          "evidence_excerpt": "Quick hotfix architecture: direct SQL updates inside monolith controller without schema review.",
+          "remediation": "Resolve deferred design components before production promotion.",
+          "related_req_ids": []
+        }
+      ],
+      "remediations": [
+        "Document Spoofing, Tampering, Repudiation, Info Disclosure, DoS, and EoP mitigations.",
+        "Update architecture specification to cover REQ-201, REQ-202.",
+        "Resolve deferred design components before production promotion."
+      ],
+      "blackboard_version": 2
+    },
+    {
+      "council_id": "code_review",
+      "display_name": "3. Code / Dev Review Council",
+      "sdlc_stage": "Code / Dev",
+      "operating_mode": "Hybrid (Comp + Collab)",
+      "total_agents": 8,
+      "status": "BLOCK",
+      "compliance_score": 14.0,
+      "risk_score": 86.0,
+      "execution_mode": "deterministic_local",
+      "hybrid_iterations": 2,
+      "escalation_triggered": false,
+      "executive_note": "3. Code / Dev Review Council (Hybrid (Comp + Collab)) evaluated stage 'Code / Dev' with 3 finding(s); status=BLOCK.",
+      "findings": [
+        {
+          "finding_id": "CODE-01",
+          "severity": "CRITICAL",
+          "category": "Hardcoded Secret",
+          "summary": "Potential hardcoded API key or credential detected in PR diff.",
+          "evidence_excerpt": "Redacted secret match in code diff.",
+          "remediation": "Remove secret immediately, rotate credential, and load via .env / secret manager.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "CODE-02",
+          "severity": "CRITICAL",
+          "category": "SQL Injection Risk",
+          "summary": "String-interpolated SQL query detected in PR diff.",
+          "evidence_excerpt": "Dynamic SQL interpolation inside database execution path.",
+          "remediation": "Replace interpolated SQL with parameterized queries / bound parameters.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "CODE-03",
+          "severity": "HIGH",
+          "category": "OSS License Compliance",
+          "summary": "Restrictive copyleft OSS license (GPL) detected in dependencies.",
+          "evidence_excerpt": "GPL dependency flagged by Secure Coding & OSS License Red-Teamer.",
+          "remediation": "Replace GPL dependency with a permissive alternative (MIT/Apache-2.0/BSD).",
+          "related_req_ids": []
+        }
+      ],
+      "remediations": [
+        "Remove secret immediately, rotate credential, and load via .env / secret manager.",
+        "Replace interpolated SQL with parameterized queries / bound parameters.",
+        "Replace GPL dependency with a permissive alternative (MIT/Apache-2.0/BSD)."
+      ],
+      "blackboard_version": 3
+    },
+    {
+      "council_id": "testing_security",
+      "display_name": "4. Testing & Security Council",
+      "sdlc_stage": "Testing & Security",
+      "operating_mode": "Competitive (Blue/Red)",
+      "total_agents": 7,
+      "status": "BLOCK",
+      "compliance_score": 5.0,
+      "risk_score": 95.0,
+      "execution_mode": "deterministic_local",
+      "hybrid_iterations": 1,
+      "escalation_triggered": false,
+      "executive_note": "4. Testing & Security Council (Competitive (Blue/Red)) evaluated stage 'Testing & Security' with 4 finding(s); status=BLOCK.",
+      "findings": [
+        {
+          "finding_id": "SEC-01",
+          "severity": "HIGH",
+          "category": "Coverage Threshold",
+          "summary": "Test coverage 58.0% is below required 80.0%.",
+          "evidence_excerpt": "Observed coverage: 58.0%",
+          "remediation": "Add unit and integration tests for uncovered REQ-IDs until threshold is met.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "SEC-02",
+          "severity": "CRITICAL",
+          "category": "Test Failures",
+          "summary": "2 automated test(s) failed in execution logs.",
+          "evidence_excerpt": "2 failed tests reported.",
+          "remediation": "Fix failing test suites before release promotion.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "SEC-03",
+          "severity": "CRITICAL",
+          "category": "Security Scanner Alert",
+          "summary": "Non-zero CRITICAL SAST/SCA/Secrets alert detected in scanner logs.",
+          "evidence_excerpt": "Consolidated SAST/SCA/Gitleaks alert flagged CRITICAL finding.",
+          "remediation": "Remediate all CRITICAL security alerts and re-run SAST/SCA/Gitleaks verification.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "SEC-04",
+          "severity": "HIGH",
+          "category": "Skipped DAST",
+          "summary": "DAST runtime security scan was skipped on staging.",
+          "evidence_excerpt": "DAST Runtime Exploiter reported missing staging scan.",
+          "remediation": "Execute OWASP ZAP / DAST scan against staging environment before release.",
+          "related_req_ids": []
+        }
+      ],
+      "remediations": [
+        "Add unit and integration tests for uncovered REQ-IDs until threshold is met.",
+        "Fix failing test suites before release promotion.",
+        "Remediate all CRITICAL security alerts and re-run SAST/SCA/Gitleaks verification.",
+        "Execute OWASP ZAP / DAST scan against staging environment before release."
+      ],
+      "blackboard_version": 4
+    },
+    {
+      "council_id": "cicd",
+      "display_name": "5. CI/CD Enforcement Council",
+      "sdlc_stage": "CI/CD",
+      "operating_mode": "Rule-Based",
+      "total_agents": 4,
+      "status": "BLOCK",
+      "compliance_score": 57.0,
+      "risk_score": 43.0,
+      "execution_mode": "deterministic_local",
+      "hybrid_iterations": 1,
+      "escalation_triggered": false,
+      "executive_note": "5. CI/CD Enforcement Council (Rule-Based) evaluated stage 'CI/CD' with 2 finding(s); status=BLOCK.",
+      "findings": [
+        {
+          "finding_id": "CICD-01",
+          "severity": "MEDIUM",
+          "category": "Test Determinism",
+          "summary": "Potential flaky timing sleep (`sleep(...)`) detected in test/CI execution.",
+          "evidence_excerpt": "Flaky Test & Determinism Enforcer flagged blocking sleep call.",
+          "remediation": "Replace arbitrary sleeps with deterministic event polling or mocked clocks.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "CICD-02",
+          "severity": "CRITICAL",
+          "category": "CI/CD Gate Bypass",
+          "summary": "Pipeline indicates bypassed CI/CD quality or security gates.",
+          "evidence_excerpt": "OPA Rule Engine detected gate-bypass marker.",
+          "remediation": "Enforce protected branch rules and require automated CI gate completion.",
+          "related_req_ids": []
+        }
+      ],
+      "remediations": [
+        "Replace arbitrary sleeps with deterministic event polling or mocked clocks.",
+        "Enforce protected branch rules and require automated CI gate completion."
+      ],
+      "blackboard_version": 5
+    },
+    {
+      "council_id": "release_readiness",
+      "display_name": "6. Release Readiness Council",
+      "sdlc_stage": "Release Readiness",
+      "operating_mode": "Structured Verification",
+      "total_agents": 7,
+      "status": "BLOCK",
+      "compliance_score": 5.0,
+      "risk_score": 95.0,
+      "execution_mode": "deterministic_local",
+      "hybrid_iterations": 1,
+      "escalation_triggered": true,
+      "executive_note": "6. Release Readiness Council (Structured Verification) evaluated stage 'Release Readiness' with 5 finding(s); status=BLOCK.",
+      "findings": [
+        {
+          "finding_id": "REL-01",
+          "severity": "HIGH",
+          "category": "Rollout & Rollback",
+          "summary": "Missing phased/canary rollout or automated rollback plan (big-bang risk).",
+          "evidence_excerpt": "Release Tag: v3.0.1-hotfix | Linked REQ-IDs: REQ-201\nRollout Strategy: Big-bang direct production push.\nDB Migration: ALTER TABLE invoices DROP COLUMN",
+          "remediation": "Split rollout into progressive canary stages with automated error-budget rollback.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "REL-02",
+          "severity": "CRITICAL",
+          "category": "Destructive Schema Migration",
+          "summary": "Destructive DB migration (`DROP COLUMN`/`DROP TABLE`) breaks backward compatibility.",
+          "evidence_excerpt": "Schema Migration & API Integration Verifier flagged destructive DDL.",
+          "remediation": "Use expand-and-contract two-phase migrations to preserve zero-downtime rollback.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "REL-03",
+          "severity": "MEDIUM",
+          "category": "Observability & Runbook",
+          "summary": "Operational deployment/recovery runbook link is missing.",
+          "evidence_excerpt": "Runbook & Observability Investigator found no runbook reference.",
+          "remediation": "Publish an operational runbook with rollback commands and dashboard links.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "REL-04",
+          "severity": "MEDIUM",
+          "category": "Resilience Controls",
+          "summary": "Explicit timeout, rate-limit, or circuit-breaker resilience verification missing.",
+          "evidence_excerpt": "Scale, Resilience & Data Integrity Diagnostics Agent flagged missing safeguards.",
+          "remediation": "Verify explicit client timeouts, rate limits, and circuit breakers before rollout.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "REL-05",
+          "severity": "CRITICAL",
+          "category": "Upstream Gate Blocker",
+          "summary": "One or more upstream SDLC councils reported BLOCK status.",
+          "evidence_excerpt": "Upstream compliance blockers remain open.",
+          "remediation": "Resolve all upstream CRITICAL blockers prior to human Go/No-Go approval.",
+          "related_req_ids": []
+        }
+      ],
+      "remediations": [
+        "Split rollout into progressive canary stages with automated error-budget rollback.",
+        "Use expand-and-contract two-phase migrations to preserve zero-downtime rollback.",
+        "Publish an operational runbook with rollback commands and dashboard links.",
+        "Verify explicit client timeouts, rate limits, and circuit breakers before rollout.",
+        "Resolve all upstream CRITICAL blockers prior to human Go/No-Go approval."
+      ],
+      "blackboard_version": 6
+    },
+    {
+      "council_id": "auditor",
+      "display_name": "7. Auditor Council",
+      "sdlc_stage": "Audit",
+      "operating_mode": "Hybrid (Collab + Comp)",
+      "total_agents": 6,
+      "status": "WARN",
+      "compliance_score": 64.0,
+      "risk_score": 36.0,
+      "execution_mode": "deterministic_local",
+      "hybrid_iterations": 2,
+      "escalation_triggered": false,
+      "executive_note": "7. Auditor Council (Hybrid (Collab + Comp)) evaluated stage 'Audit' with 2 finding(s); status=WARN.",
+      "findings": [
+        {
+          "finding_id": "AUD-01",
+          "severity": "HIGH",
+          "category": "Gate Bypass / Manual Deploy",
+          "summary": "Audit trail indicates manual deployment or emergency gate-bypass request.",
+          "evidence_excerpt": "Gate-Bypass & Permission Hunter flagged non-standard promotion path.",
+          "remediation": "Require documented post-incident review and dual executive sign-off.",
+          "related_req_ids": []
+        },
+        {
+          "finding_id": "AUD-02",
+          "severity": "HIGH",
+          "category": "Open Audit Remediation",
+          "summary": "High-severity compliance remediations must be assigned owners and SLAs.",
+          "evidence_excerpt": "Remediation Prioritizer & Owner Assigner flagged open blockers.",
+          "remediation": "Assign engineering owners and due dates to every open CRITICAL/HIGH finding.",
+          "related_req_ids": []
+        }
+      ],
+      "remediations": [
+        "Require documented post-incident review and dual executive sign-off.",
+        "Assign engineering owners and due dates to every open CRITICAL/HIGH finding."
+      ],
+      "blackboard_version": 7
+    }
+  ],
+  "blackboard_final_version": 7,
+  "human_approval_notice": "ADVISORY ONLY \u2014 GOVERNANCE PRINCIPLE (MANDATORY): Operate strictly as an analytical, advisory, and verification partner. Identify risks, surface compliance gaps, and propose concrete remediations. Final engineering, architectural, and release decisions remain exclusively with the human development team. Human engineering and release leadership hold exclusive final authority."
+}
